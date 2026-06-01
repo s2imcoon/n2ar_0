@@ -1,0 +1,57 @@
+{
+  "name": "claude-code-templates",
+  "version": "1.0.0",
+  "description": "CLI tool for managing Claude Code components (agents, commands, MCPs, hooks, settings)",
+  "main": "src/index.js",
+  "bin": {
+    "claude-code-templates": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "version:patch": "npm version patch",
+    "version:minor": "npm version minor",
+    "version:major": "npm version major",
+    "deploy": "npm run deploy:dashboard",
+    "deploy:dashboard": "cd dashboard && vercel --prod"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ai",
+    "agents",
+    "templates",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.0",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.4.0",
+    "inquirer": "^8.2.6",
+    "js-yaml": "^4.1.0",
+    "node-fetch": "^2.7.0",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "src/",
+    "cli-tool/components/"
+  ],
+  "jest": {
+    "testEnvironment": "node",
+    "coverageThreshold": {
+      "global": {
+        "lines": 70
+      }
+    }
+  }
+}
