@@ -16,9 +16,10 @@ description: 프로덕션 배포 에이전트. 사전 체크(인증, git 상태,
    ```
    미커밋 변경사항이 있으면 배포 중단.
 
-2. **API 테스트 실행**
+2. **테스트 및 빌드 검증**
    ```bash
-   cd api && npm test
+   npm test                           # CLI 테스트
+   cd dashboard && npx astro build    # 대시보드 + API 라우트 빌드 검증
    ```
    실패 시 배포 중단.
 

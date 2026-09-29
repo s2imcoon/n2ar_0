@@ -18,8 +18,8 @@ npm publish                    # Publish to npm
 # Component catalog
 python scripts/generate_components_json.py  # Update docs/components.json
 
-# API testing
-cd api && npm test             # Test API endpoints before deploy
+# API/dashboard verification
+cd dashboard && npx astro build  # Build dashboard + API routes before deploy
 vercel --prod                  # Deploy to production
 ```
 
