@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run test:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(python3 scripts/generate_components_json.py)",
+      "Bash(python scripts/generate_components_json.py)",
+      "Bash(cd dashboard && npx astro build)",
+      "Bash(npm view claude-code-templates version)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./**/.env)",
+      "Read(./**/.dev.vars)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // empty' | grep -q 'cli-tool/components/' && echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"컴포넌트 파일이 수정되었습니다. component-reviewer 에이전트로 검토하고 python3 scripts/generate_components_json.py 로 카탈로그를 재생성하세요.\"}}' || true"
+          }
+        ]
+      }
+    ]
+  }
+}
