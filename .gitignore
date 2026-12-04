@@ -42,3 +42,8 @@ coverage/
 
 # 임시 파일
 *.tmp
+
+# Python
+__pycache__/
+.pytest_cache/
+*.egg-info/
