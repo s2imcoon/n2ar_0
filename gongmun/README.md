@@ -1,8 +1,8 @@
 # gongmun: 공공기관 공문서 표준 양식 자동 생성기
 
 내용만 YAML(또는 JSON)로 적으면, 공공기관 표준 양식(보고서 11종, 계획서 5종, 정책제안서 1종)의
-제목·결재란·항목 기호 체계(□ ○ - · / Ⅰ. ❍ - ·)·표를 갖춘 `.docx` 문서를 만들어 줍니다.
-생성된 문서는 한글(HWP)이나 MS Word에서 열어 바로 편집할 수 있습니다.
+제목·결재란·항목 기호 체계(□ ○ - · / Ⅰ. ❍ - ·)·표를 갖춘 **한글 문서(`.hwpx`)** 또는 Word 문서(`.docx`)를 만들어 줍니다.
+hwpx 는 [python-hwpx](https://pypi.org/project/python-hwpx/)(Apache-2.0)로 한글 프로그램 없이 직접 생성합니다.
 
 양식 구조 분석 결과는 [docs/structure.md](docs/structure.md) 에 있습니다.
 
@@ -10,16 +10,17 @@
 
 ```bash
 cd gongmun
-pip install -e ".[test]"      # 또는: pip install python-docx PyYAML pytest
+pip install -e ".[test]"      # 또는: pip install python-hwpx python-docx PyYAML pytest
 ```
 
 ## 사용법
 
 ```bash
 python -m gongmun list                                   # 양식·유형 목록
-python -m gongmun generate examples/report_policy.yaml -o out/정책보고서.docx
+python -m gongmun generate examples/report_policy.yaml -o out/정책보고서.hwpx   # 한글 문서
+python -m gongmun generate examples/report_policy.yaml -o out/정책보고서.docx   # Word 문서
 python -m gongmun preview  examples/report_policy.yaml   # 평문 미리보기
-python -m gongmun skeleton plan event -o out/행사계획_빈양식.docx   # 작성 안내가 들어간 빈 양식
+python -m gongmun skeleton plan event -o out/행사계획_빈양식.hwpx   # 작성 안내가 들어간 빈 양식
 ```
 
 Python 에서:
@@ -27,7 +28,7 @@ Python 에서:
 ```python
 from gongmun import generate
 generate({"form": "report", "type": "review", "title": "…", "sections": {"검토개요": ["…"]}},
-         "검토보고서.docx")
+         "검토보고서.hwpx")    # 확장자로 형식 결정 (.hwpx 기본, .docx 가능)
 ```
 
 ## 입력 형식
@@ -69,13 +70,13 @@ attachments: [시범 운영 계획(안) 1부.]             # 붙임 1. …
 
 ## 샘플
 
-`samples/` 에 양식별 샘플 출력이 있습니다 (`examples/` 의 입력으로 생성).
+`samples/` 에 양식별 샘플 출력이 hwpx·docx 두 형식으로 있습니다 (`examples/` 의 입력으로 생성).
 
 | 입력 | 출력 |
 |---|---|
-| `examples/report_policy.yaml` | `samples/report_policy.docx` (정책 보고서) |
-| `examples/plan_business_trip.yaml` | `samples/plan_business_trip.docx` (출장계획) |
-| `examples/proposal_default.yaml` | `samples/proposal_default.docx` (정책제안서) |
+| `examples/report_policy.yaml` | `samples/report_policy.hwpx` / `.docx` (정책 보고서) |
+| `examples/plan_business_trip.yaml` | `samples/plan_business_trip.hwpx` / `.docx` (출장계획) |
+| `examples/proposal_default.yaml` | `samples/proposal_default.hwpx` / `.docx` (정책제안서) |
 
 ## 테스트
 

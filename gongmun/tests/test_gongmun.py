@@ -213,3 +213,79 @@ def test_cli_reports_errors(tmp_path, capsys):
     bad.write_text("form: report\ntype: policy\ntitle: t\nsections:\n  없음: [x]\n", encoding="utf-8")
     assert main(["generate", str(bad), "-o", str(tmp_path / "o.docx")]) == 2
     assert "없는 섹션" in capsys.readouterr().err
+
+
+# ---------- hwpx 생성 ----------
+
+from hwpx.document import HwpxDocument  # noqa: E402
+
+from gongmun import output_format  # noqa: E402
+
+
+def hwpx_text(path: Path) -> str:
+    return HwpxDocument.open(path).text.plain()
+
+
+@pytest.mark.parametrize("example", EXAMPLES, ids=lambda p: p.stem)
+def test_examples_generate_valid_hwpx(example, tmp_path):
+    out = tmp_path / f"{example.stem}.hwpx"
+    built = generate(example, out)
+    doc = HwpxDocument.open(out)
+    assert not doc.validate().issues
+    text = doc.text.plain()
+    for section in built.sections:
+        assert section.label in text
+    content = load_content(example)
+    if content.get("title"):
+        assert content["title"] in text
+
+
+def test_hwpx_report_content_and_fonts(tmp_path):
+    out = tmp_path / "r.hwpx"
+    generate(ROOT / "examples" / "report_policy.yaml", out)
+    doc = HwpxDocument.open(out)
+    text = doc.text.plain()
+    assert "2026. 12. 4.(금) 디지털정책팀 홍길동(☎1234)" in text
+    assert "○ 부서별로 서로 다른 보고서 서식을 사용하여 결재 과정에서 반복 수정이 발생" in text
+    assert "※ 수치는 시범 부서 자체 조사 결과(2026. 11.)" in text
+    assert "시범 운영\t'27. 1월\t정책기획팀 등 3개 부서" in text
+    heading = next(p for p in doc.paragraphs if p.text.startswith("□ 보고개요"))
+    run = heading.runs[0]
+    assert run.font == "휴먼명조" and run.bold and run.size == 16
+    margins = doc.page.margins()
+    assert abs(margins.left - round(20 * 7200 / 25.4)) <= 1
+
+
+def test_hwpx_plan_and_proposal_layout(tmp_path):
+    plan = tmp_path / "p.hwpx"
+    generate(ROOT / "examples" / "plan_business_trip.yaml", plan)
+    text = hwpx_text(plan)
+    for word in ["문서번호", "경영관리실-1234", "센터장", "○○창조경제혁신센터",
+                 "참    고    자    료", "Ⅲ. 세부계획", "  < 세부일정 >"]:
+        assert word in text
+    assert any(p.page_break_before for p in HwpxDocument.open(plan).paragraphs)
+
+    prop = tmp_path / "pr.hwpx"
+    generate(ROOT / "examples" / "proposal_default.yaml", prop)
+    table = HwpxDocument.open(prop).tables[0]
+    assert table.column_count == 2
+    labels = [table.cell(i, 0).paragraphs[0].text for i in range(table.row_count)]
+    assert labels == [s.title for s in load_template("proposal").sections]
+
+
+def test_output_format_selection():
+    assert output_format("a.hwpx") == "hwpx"
+    assert output_format("a.DOCX") == "docx"
+    assert output_format("noext") == "hwpx"
+    assert output_format("a.docx", "hwpx") == "hwpx"
+    with pytest.raises(TemplateError, match="출력 형식"):
+        output_format("a.pdf")
+
+
+def test_cli_hwpx_skeleton(tmp_path):
+    out = tmp_path / "s.hwpx"
+    assert main(["skeleton", "plan", "contest", "-o", str(out)]) == 0
+    assert "Ⅳ. 공모절차" in hwpx_text(out)
+    forced = tmp_path / "forced.docx"
+    assert main(["generate", str(ROOT / "examples" / "report_policy.yaml"), "-o", str(forced), "-f", "docx"]) == 0
+    assert "□ 보고개요" in all_text(forced)
