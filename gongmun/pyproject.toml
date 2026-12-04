@@ -1,0 +1,27 @@
+[project]
+name = "gongmun"
+version = "0.1.0"
+description = "공공기관 공문서 표준 양식(보고서·계획서·정책제안서) 자동 생성기"
+requires-python = ">=3.10"
+dependencies = ["python-docx>=1.1", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+hwp = ["olefile>=0.46"]
+test = ["pytest>=8"]
+
+[project.scripts]
+gongmun = "gongmun.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["gongmun"]
+
+[tool.setuptools.package-data]
+gongmun = ["templates/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

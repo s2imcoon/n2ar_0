@@ -1,0 +1,173 @@
+# 보고서 양식 (원본: --((각종 보고서 서식))--.hwp, 11종)
+# 구조: [작성일 부서명 보고자(☎)] → 제목 → 목적 문장(…을 보고드림) → □ 대항목 → ○ → - → ·
+form: report
+name: 보고서
+layout: report
+numbering: none            # 대항목 앞에 □ 기호만 사용
+heading_bullet: "□"
+purpose_suffix: "보고드림"
+
+types:
+  general:
+    name: 일반 보고서
+    purpose_hint: "…하기 위하여 …강화방안을 보고드림"
+    sections:
+      - title: 보고개요
+        guide: [내용요약 또는 보고배경, 보고목적과 필요성, 보고경과 등]
+      - title: 보고내용 본문
+        guide: [현황과 실태, 추진경과(경위), 문제점 또는 쟁점, 국내 외 사례 분석, 대안 비교 분석 등]
+      - title: 보고결과
+        guide: [대책, 대안 또는 개선방안 제시, 기대효과]
+      - title: 향후계획, 조치사항 등
+        guide: [향후 추진계획과 추진일정, "예산조치사항, 관련부서 협의사항, 법령·규정 개정사항 등"]
+      - title: 건의사항 등
+        guide: [건의사항 등]
+
+  event:
+    name: 행사(방문) 보고서
+    purpose_hint: "…하기 위하여 …개최(방문계획)를 보고드림"
+    sections:
+      - title: 목적
+        guide: [목적(보고서 제목 밑에 쓰지 않는 경우만 표시)]
+      - title: 개요
+        guide: ["일시·장소 :", "참 석 자 :", "주요내용 :"]
+      - title: 주요일정
+        table_headers: [일시, 주요 내용, 비고]
+        guide: ["※ 기관장 하실 일 :"]
+      - title: 주요참석자 프로필
+        guide: [성명 / 소속 / 주요 경력]
+
+  policy:
+    name: 정책 보고서
+    purpose_hint: "…하기 위하여 …강화방안을 보고드림"
+    sections:
+      - title: 보고개요
+        guide: [내용요약 또는 보고배경, 보고목적과 필요성, 보고경과 등]
+      - title: "보고내용 본문 : 현황과 문제점"
+        guide: [문제의 현황과 실태, 원인분석, 지금까지 대응사례, 국내 외 사례 등 참고자료]
+      - title: 정책수단과 대안
+        guide: ["정책의 대상(고객)과 소요자원", 문제를 해결하기 위한 정책대안, 기대(예상) 효과]
+      - title: 향후 추진계획, 추진일정 등
+        guide: ["정책집행계획 : 인적 물적 활용계획", 정책홍보관리계획, 정책품질관리계획, 정책점검과 평가계획]
+      - title: 건의 및 제안
+        guide: [건의사항 등]
+
+  plan:
+    name: 계획 보고서
+    purpose_hint: "…하기 위하여 …계획을 보고드림"
+    sections:
+      - title: 보고개요
+        guide: [보고목적과 필요성, 보고경과 등]
+      - title: 보고내용 본문
+        guide: [현황과 실태, 추진경과(경위), "추진체계 : 추진조직과 역할, 체계도", 추진방법 및 절차]
+      - title: 기대효과
+        guide: [기대효과]
+      - title: 향후 추진계획과 추진일정
+        guide: [향후 추진계획과 추진일정, "예산조치사항, 관련부서 협의사항", 물자소요와 확보방법]
+
+  measure:
+    name: 대책 보고서
+    purpose_hint: "…하기 위하여 …대책을 보고드림"
+    sections:
+      - title: 보고개요
+        guide: [보고목적과 필요성, 보고경과 등]
+      - title: 보고내용 본문
+        guide: [현황과 실태, 추진경과(경위), 문제점 또는 쟁점, 원인분석, 지금까지의 대책분석, 국내외 유사사례 분석, 대안 검토 분석]
+      - title: 해결·해소·개선방안, 대안 또는 대책 제시 등
+        guide: [해결·해소·개선방안, 대안 또는 대책 제시, 기대효과]
+      - title: 향후 추진계획과 추진일정
+        guide: [향후 추진계획과 추진일정, 조치사항 등]
+      - title: 건의 및 제안
+        guide: [건의사항 등]
+
+  review:
+    name: 검토 보고서
+    purpose_hint: "…하기 위하여 …을 보고드림"
+    sections:
+      - title: 검토개요
+        guide: [검토배경 또는 목적]
+      - title: 검토내용 본문
+        guide: [현황과 실태, 문제점 또는 쟁점, 대안 비교 분석]
+      - title: 검토결과
+        guide: [대안 또는 개선방안 제시]
+      - title: 건의사항 등
+        guide: [건의사항 등]
+
+  execution:
+    name: 실시 보고서
+    purpose_hint: "…하기 위하여 …을 보고드림"
+    sections:
+      - title: 실시개요
+        guide: [실시 목적]
+      - title: 실시내용 본문
+        guide: [실시계획 내용을 핵심사항 위주로 기재]
+      - title: 추진상황
+        guide: [추진현황과 실태, 추진경과]
+      - title: 계획 대 실적의 비교 평가
+        guide: [단순한 실적 나열이 아니라 분석을 통한 비교 평가]
+      - title: 향후계획
+        guide: [향후계획]
+
+  result:
+    name: 결과 보고서
+    purpose_hint: "…하기 위하여 …결과를 보고드림"
+    sections:
+      - title: 목적
+        guide: [목적]
+      - title: 개요
+        guide: [사업(계획) 내용을 핵심사항 위주로 기재]
+      - title: 계획 대 실적의 비교 평가
+        guide: [단순한 실적 나열이 아니라 분석을 통한 비교 평가]
+      - title: 향후계획
+        guide: [향후계획]
+
+  overseas_trip:
+    name: 국외 출장보고서
+    purpose_hint: "…하기 위하여 …국외출장 결과를 보고드림"
+    sections:
+      - title: 출장개요
+        guide: ["기    간 :", "지    역 :", "출 장 자 :", "주요내용 :", "주요일정 :"]
+      - title: 세부 활동내용(견학, 회의, 방문 등)
+        guide: [주요일정에 따른 활동 내용 기재]
+      - title: 향후계획
+        guide: [향후계획]
+    attachments_hint: ["[별첨] 주요활동 사진(회의사진 등)"]
+
+  status:
+    name: 현황 보고서
+    purpose_hint: "…하기 위하여 …현황을 보고드림"
+    sections:
+      - title: 목적
+        guide: [목적]
+      - title: 개요
+        guide: [사업(계획) 내용을 핵심사항 위주로 기재]
+      - title: 추진상황
+        guide: [추진현황과 실태, 추진경과]
+      - title: 문제점
+        guide: [문제점]
+      - title: 전망과 추세
+        guide: [전망과 추세]
+      - title: 대책
+        guide: [대책]
+      - title: 향후계획
+        guide: [향후계획]
+
+  survey:
+    name: 조사 보고서
+    purpose_hint: "…하기 위하여 …을 보고드림"
+    sections:
+      - title: 조사목적
+        guide: [목적]
+      - title: 조사기간
+        guide: [조사기간]
+      - title: 조사대상
+        guide: [조사대상]
+      - title: 조사방법
+        guide: [조사방법]
+      - title: 조사항목
+        guide: [조사항목]
+      - title: 조사결과 분석 평가
+        guide: [조사결과 분석 평가]
+      - title: 향후대책
+        guide: [향후대책]
+    notes_hint: ["※ 조사개요 : 조사기간, 조사대상, 조사방법을 묶어서 할 수 있음"]

@@ -1,0 +1,104 @@
+# 계획서 양식 (원본: --((각종 계획서 서식))--.hwp, 5종)
+# 구조: 결재란 → 표지(부제 "- … 를 위한 -", 제목, 일자, 기관명) → 본문 첫 장
+#       (부제, 제목, 목적 상자) → Ⅰ. Ⅱ. 대항목 → ❍ → - → · → 참고자료
+form: plan
+name: 계획서
+layout: plan
+numbering: roman           # Ⅰ. Ⅱ. Ⅲ. …
+heading_bullet: ""
+bullets:
+  levels: ["❍", "-", "·"]
+purpose_suffix: "계획임"
+
+approval_defaults:
+  signers: [담당, 팀장, 기관장]
+  retention: 3년
+  disclosure: 공개
+
+types:
+  business_trip:
+    name: 출장계획
+    sections:
+      - title: 출장개요
+        guide: ["기    간 :", "지    역 :", "출 장 자 :", "소요경비 :"]
+      - title: 출장목적
+        guide: [출장목적]
+      - title: 세부계획
+        tables:
+          - {caption: 출장명단, headers: [소속, 직급, 성명]}
+          - {caption: 세부일정, headers: [일자, 출발지, 도착지, 주요 내용]}
+          - {caption: 담당임무, headers: [소속, 직급, 성명, 담당임무]}
+        guide: ["※ 일정은 사정에 따라 변경될 수 있음"]
+      - title: 기타사항
+        guide: ["출장 소요예산 :  (예산과목)", 준비사항]
+    references_hint: ["방문지, 방문자 관련 자료 등"]
+
+  event:
+    name: 행사개최계획
+    sections:
+      - title: 추진방향
+        guide: [추진방향]
+      - title: 개요
+        guide: ["일    시 :", "장    소 :", "참석대상 :", "주요내용 :"]
+      - title: 진행순서
+        tables:
+          - {headers: [구분, 시간, 주요내용, 비고]}
+      - title: 세부진행 계획
+        tables:
+          - {headers: [시간, 순서, 내용]}
+      - title: 행사장 구성도(배치도)
+        guide: [배치도]
+      - title: 준비계획
+        guide: [준비계획]
+      - title: 기타사항
+        guide: ["소요예산 :  (예산과목)", 준비사항]
+    references_hint: ["참석대상자 명단(안) 등", "주요행사 설명자료 등"]
+
+  contest:
+    name: 공모전개최계획
+    sections:
+      - title: 추진배경 및 필요성
+        guide: [추진배경 및 필요성]
+      - title: 추진방향
+        guide: [추진방향]
+      - title: 공모전 개요
+        guide: ["행 사 명 :", "공모기간 :", "공모분야 :", "참가자격 :", "참가방법 :", "결과발표 :", "시상내역 :", "주최·주관 :"]
+      - title: 공모절차
+        guide: ["1차 서면심사 ⇒ 현장 실사 ⇒ 2차 서면심사 ⇒ 최종 선정"]
+      - title: 기대효과
+        guide: [기대효과]
+      - title: 향후계획
+        guide: [향후계획]
+
+  support:
+    name: 지원계획
+    sections:
+      - title: 추진배경 및 필요성
+        guide: [추진배경 및 필요성]
+      - title: 추진방향
+        guide: [추진방향]
+      - title: 지원개요
+        guide: ["지원대상 :", "지원내용 :", "지원규모 :"]
+      - title: 지원절차(안)
+        guide: ["공고 ⇒ 접수 ⇒ 심사 ⇒ 선정 ⇒ 지원"]
+      - title: 기대효과
+        guide: [기대효과]
+      - title: 향후계획
+        guide: [향후계획]
+
+  program:
+    name: 프로그램(교육) 운영계획
+    sections:
+      - title: 추진배경 및 필요성
+        guide: [추진배경 및 필요성]
+      - title: 추진방향
+        guide: [추진방향]
+      - title: 모집 및 구성계획
+        guide: ["모집대상 :", "모집인원 :", "모집방법 :"]
+      - title: 세부프로그램(안)
+        tables:
+          - {headers: [회차, 일시, 주제, 강사, 비고]}
+      - title: 기대효과
+        guide: [기대효과]
+      - title: 향후계획
+        guide: [향후계획]
